@@ -1,0 +1,28 @@
+model Prospect {
+  id              String   @id @default(cuid())
+
+  nombre          String
+  telefono        String
+  email           String?
+
+  marcaVehiculo   String
+  modeloVehiculo  String
+  anio            Int?
+
+  servicioSolicitado String
+
+  descripcionProblema String?
+
+  presupuestoEstimado Decimal? @db.Decimal(10,2)
+
+  estado ProspectStatus @default(PENDIENTE)
+
+  fechaContacto DateTime @default(now())
+
+  observaciones String?
+
+  presupuesto Presupuesto?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
